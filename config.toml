@@ -1,0 +1,21 @@
+baseURL = "http://localhost:1313/"
+defaultContentLanguage = "en"
+theme = "hugo-theme-learn"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[params]
+  themeVariant = "workshop"
+  description = "First Cloud AI Journey internship report for PhishGuard AI"
+  showVisitedLinks = true
+
+[languages.en]
+  title = "PhishGuard AI · Internship Report"
+  languageName = "English"
+  weight = 1
+
+[languages.vi]
+  title = "PhishGuard AI · Báo cáo thực tập"
+  languageName = "Tiếng Việt"
+  weight = 2
