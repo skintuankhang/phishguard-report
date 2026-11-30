@@ -7,4 +7,4 @@ AWS Cloud and AI Day là sự kiện công nghệ quy mô lớn đầu tiên em 
 
 ![Người tham dự tập trung tại khu vực ăn uống của AWS Cloud and AI Day]({{< asset "images/events/cloud-ai-day-gathering.jpg" >}}?width=420px)
 
-![Một phần ăn tại AWS Cloud and AI Day]({{< asset "images/events/cloud-ai-day-meal.jpg" >}}?width=360px)
+![Thẻ tham dự AWS Cloud and AI Day]({{< asset "images/events/cloud-ai-day-badge.jpg" >}}?width=360px)

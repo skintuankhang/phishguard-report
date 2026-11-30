@@ -3,20 +3,8 @@ title: "7. Chia sẻ và phản hồi"
 weight: 7
 ---
 
-### Nội dung chia sẻ
+### Cảm nhận về kỳ thực tập FCAJ
 
-Buổi giới thiệu có thể theo một mã sự cố qua ba bước dưới đây. [Hướng dẫn demo và kết quả quan sát](../5-workshop/verify/demo/)
+Buổi em nhớ nhất là buổi trò chuyện với một lãnh đạo AWS. Nghe ông kể về con đường nghề nghiệp, em nhận ra một người bắt đầu từ công việc lập trình có thể tiến xa hơn mình từng hình dung. AWS Cloud and AI Day cũng đáng nhớ vì đó là lần đầu em tham dự một sự kiện công nghệ quy mô lớn. Các buổi meetup sau đó cho em thêm cơ hội tìm hiểu về AI. [Những sự kiện em đã tham gia](../4-eventparticipated/)
 
-1. Gửi một ảnh mẫu qua portal và tìm mã sự cố.
-2. Mở nội dung OCR, luật khớp và phần giải thích. Xác định dữ liệu nào được dùng để chấm điểm.
-3. Xem đề xuất trong chế độ `DRY_RUN` và đối chiếu trạng thái trên portal với workflow sau quyết định hoặc khi quá hạn.
-
-### Câu hỏi góp ý
-
-| Đối tượng | Câu hỏi |
-| --- | --- |
-| Người báo cáo | Sau khi gửi, bạn có tìm lại được sự cố và hiểu trạng thái đang hiển thị? |
-| Chuyên viên SecOps | Bạn cần thêm bằng chứng hoặc giải thích nào để quyết định sau khi đọc luật và playbook? |
-| Người vận hành | Hướng dẫn đã đủ để truy từ cảnh báo hoặc lỗi workflow về sự cố và phiên bản bằng chứng chưa? |
-
-Phản hồi từ mentor và người dùng sẽ được cập nhật khi có ý kiến xác nhận.
+Nhìn chung em khá hài lòng với FCAJ và chưa có góp ý lớn. Em sẽ giới thiệu chương trình cho bạn bè muốn tìm hiểu AWS và có dịp tham dự các buổi chia sẻ về công nghệ.

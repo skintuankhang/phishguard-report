@@ -7,4 +7,4 @@ AWS Cloud and AI Day was the first large technology event I attended. One moment
 
 ![Attendees gathering in the dining area at AWS Cloud and AI Day]({{< asset "images/events/cloud-ai-day-gathering.jpg" >}}?width=420px)
 
-![A meal at AWS Cloud and AI Day]({{< asset "images/events/cloud-ai-day-meal.jpg" >}}?width=360px)
+![AWS Cloud and AI Day attendee badge]({{< asset "images/events/cloud-ai-day-badge.jpg" >}}?width=360px)

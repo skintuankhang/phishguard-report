@@ -8,6 +8,8 @@ An employee forwards a suspicious email while a colleague submits a screenshot o
 
 **Outcome.** Submit text, an image or an email, trace one incident from intake to evidence and verify an approved dry-run action or a documented alternative outcome. For a fresh account follow sections in order. For an existing demo, begin with the account inventory in 5.5.1 and revisit the setup steps that differ.
 
+Open the [PhishGuard AI portal](https://d37dsonunw9zpf.cloudfront.net/) to access the demo using a lab account. The [demo walkthrough](verify/demo/) includes sample inputs, portal screenshots, and results recorded on AWS.
+
 | Section | Outcome |
 |---|---|
 | [5.1 · Problem and architecture](overview/) | Trace a report and see where evidence is preserved. |

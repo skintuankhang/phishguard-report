@@ -8,6 +8,8 @@ Một nhân viên chuyển tiếp thư nghi lừa đảo, còn đồng nghiệp 
 
 **Đầu ra.** Gửi văn bản, ảnh hoặc email, theo dấu một mã sự cố tới phiên bản bằng chứng và kiểm kết quả phê duyệt mô phỏng hoặc nhánh kết thúc tương ứng. Khi dựng mới, làm theo thứ tự dưới đây. Nếu đã có bản demo, bắt đầu ở 5.5.1 để đối chiếu cấu hình rồi quay lại bước có khác biệt.
 
+Mở [portal PhishGuard AI](https://d37dsonunw9zpf.cloudfront.net/) để xem bản demo. Portal yêu cầu tài khoản lab. Trang [Theo dấu một sự cố demo](verify/demo/) có các mẫu đầu vào, ảnh trên portal và kết quả ghi nhận từ những lượt chạy trên AWS.
+
 | Mục | Kết quả cần có |
 |---|---|
 | [5.1 · Bài toán và kiến trúc](overview/) | Theo đường đi của một báo cáo và xác định nơi giữ bằng chứng. |

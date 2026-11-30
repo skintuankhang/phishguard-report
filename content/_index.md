@@ -2,16 +2,22 @@
 title: "PhishGuard AI · Internship Report"
 ---
 
-PhishGuard AI is an AWS lab project for receiving suspected phishing reports, preserving evidence, and sending proposed actions to a SecOps administrator for approval. The demo runs in `DRY_RUN` mode.
+### Student information
 
-<!-- Add the report author's verified name, institution, cohort, and internship period here when available. -->
+**Tuấn Khang Lâm Đặng** · FPT University
 
-| Section | What it covers |
-| --- | --- |
-| [1. Internship Worklog](1-worklog/) | Project milestones and supporting evidence |
-| [2. Proposal](2-proposal/) | Problem, pilot scope, and acceptance criteria |
-| [3. Technical Blog Posts](3-blogsposted/) | Evidence handling, approval workflows, and cost estimation |
-| [4. Events Participated](4-eventparticipated/) | Event participation record |
-| [5. Workshop](5-workshop/) | Architecture, deployment, verification, and cleanup |
-| [6. Self-evaluation](6-self-evaluation/) | Outcomes, lessons, and evaluation gaps |
-| [7. Sharing and Feedback](7-feedback/) | Demonstration materials and review questions |
+- Major in Information Security
+- First Cloud AI Journey program
+- Internship period from September 14 to December 14, 2026
+- CloudSecurityFPT team
+- FCAJ Portal role — Security Researcher at AWS Study Group
+
+### PhishGuard AI project
+
+When one employee forwards a suspicious email and another submits a screenshot of the same campaign, the security team needs to find the original evidence, see what prompted the proposed action, and check who approved it. PhishGuard AI ties those details together in a single incident record.
+
+The project was built during the First Cloud AI Journey internship. In the AWS demo, a reporter submits a sample email or image and an administrator reviews the evidence and approves the proposal. The system records the result in `DRY_RUN` mode.
+
+- [Workshop](5-workshop/) explains the architecture and how to reproduce the lab.
+- [Demo incident](5-workshop/verify/demo/) includes screenshots and results from the documented runs.
+- [Events attended](4-eventparticipated/) records the sessions I attended during the internship.
