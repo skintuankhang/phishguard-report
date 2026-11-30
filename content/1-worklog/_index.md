@@ -3,35 +3,31 @@ title: "1. Internship Worklog"
 weight: 1
 ---
 
-The FCAJ program runs from **September 14 to December 14, 2026**.
+My FCAJ internship runs from **September 14 to December 14, 2026**. I spent most of the early part reading AWS documentation. This report also looks back at AEKA, a Taekwondo scoreboard I built before the internship, and records my time working on PhishGuard AI with the team.
 
-I spent most of the early part of the internship reading AWS documentation. I then looked back at how I had built AEKA, an earlier personal project, and joined the team developing PhishGuard AI. The week labels organize this retrospective. Specific dates come from project records and Git history.
+I organized the entries by week from memory and the records I still have. Specific dates come from test documentation or Git history where available.
 
 ### Weeks 1–4 · Reading AWS documentation
 
-| Week | Topic and notes | Reference |
-| --- | --- | --- |
-| 1 | **Identity and access.** Read about IAM users, roles, and policies. When a service needs to read or write data, identify the exact actions and resources its role needs. | [AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
-| 2 | **Storage with Amazon S3.** Read about buckets, objects, and versioning. A version ID points to the exact evidence processed even if a later version is added. | [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
-| 3 | **Event-driven processing and orchestration.** Read how Step Functions moves between tasks. In PhishGuard, the workflow can wait for an administrator's decision after the Lambda invocation returns. | [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) · [PhishGuard approval flow](../5-workshop/overview/) |
-| 4 | **Monitoring and cost estimation.** Use logs to investigate errors, metrics to track changes, and alarms to flag thresholds. A cost estimate starts with assumptions about report volume and the resources used per report. | [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/) |
+These four topics summarize the AWS documentation relevant to PhishGuard.
 
-### Weeks 5–8 · Looking back at AEKA
+- **Week 1.** The first topic was AWS accounts and access. I needed to distinguish between users, roles, and policies. When reviewing a deployment, I can trace a component back to its role and see which permissions it uses. [IAM documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+- **Week 2.** I read about storing files in S3, including buckets, objects, and versioning. I was interested in how the system can refer to the exact version it used even after a file has been updated. This came up again when I looked at the evidence storage in PhishGuard. [S3 Versioning documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+- **Week 3.** I read about Step Functions to understand how a workflow is broken into steps and how to see which step is running. This helped me follow the PhishGuard diagram when a report passes through several functions before a result is recorded. [Step Functions documentation](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)
+- **Week 4.** I read about CloudWatch logs, metrics, and alarms. Logs help investigate an error and alarms indicate when it needs attention. I also looked at AWS Pricing Calculator because even a small lab can have fixed charges alongside usage-based costs. [CloudWatch documentation](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/)
 
-AEKA is a competition scoreboard application written in Python and PyQt6. The archived source code and match logs from July and August 2026 support this section.
+### Weeks 5–8 · Revisiting AEKA
 
-| Week | Area reviewed | AEKA evidence |
-| --- | --- | --- |
-| 5 | **Match state.** AEKA stores each competitor's state and the state of the match. The match model also handles resetting scores between rounds. | `core/state.py` |
-| 6 | **Scoring.** The scoring engine processes button presses, checks input consensus, and applies scoring rules. Its separate module makes those rules easy to locate in the source. | `core/engine.py` |
-| 7 | **Controls and display.** Operators use the control panel for the clock, rounds, and results. A separate scoreboard window can be placed on a second display for spectators. | `ui/control_panel.py` · `ui/scoreboard.py` |
-| 8 | **Key mappings and match logs.** JSON stores the key configuration. The archive includes dated MatchLog files for reviewing match actions and results. | `ui/keymap_window.py` · `keymap.json` · `logs/MatchLog_*.txt` |
+AEKA is a Taekwondo scoreboard application. The operator uses it to manage the match clock, rounds, scores, and penalties. A separate window shows the scoreboard to spectators. I developed the whole application myself, mainly in Python with PyQt6 for the interface. Customers in northern and southern Vietnam have purchased it.
 
-### Weeks 9–12 · Building PhishGuard AI with the team
+- **Week 5.** I revisited how AEKA keeps track of a match. When starting a new round, the app has to handle the previous result before resetting the round score. Competitor information and match data are stored in the state module, away from the controls on screen. (`core/state.py`)
+- **Week 6.** I revisited how the app receives scoring inputs. A button press goes through the scoring engine, which checks whether the inputs agree before awarding points. I kept that logic in a separate module so I can look it up directly when checking why the score changed. (`core/engine.py`)
+- **Week 7.** I reviewed the two windows. The control panel is where the operator runs the clock, changes rounds, and handles results. The separate scoreboard shows the information spectators need and can be placed on a second display. (`ui/control_panel.py`, `ui/scoreboard.py`)
+- **Week 8.** I went back over key mappings and match logs. Key mappings are saved as JSON, so they can be changed without editing the scoring code. The archive contains dated logs from July and August 2026 that can be used to trace actions in a match. (`keymap.json`, `logs/MatchLog_*.txt`)
 
-| Week | Activity and recorded outcome | Reference |
-| --- | --- | --- |
-| 9 | **Scope and architecture.** The team built a workflow to accept reports through the portal or email, retain an evidence version, and send proposals for administrative approval in simulation mode. | [Proposal](../2-proposal/) · [Workshop architecture](../5-workshop/overview/) |
-| 10 | **Workflow verification.** On November 18, H11 went to analyst review. The November 20 inventory recorded `UPDATE_COMPLETE`, `DRY_RUN` mode, and a 48-hour approval timeout. | [H01–H15 acceptance checks](../5-workshop/verify/acceptance/) · [Inventory](../5-workshop/verify/account/) |
-| 11 | **Follow-up verification.** The November 23–24 notes recorded Web ACL results, a playbook sync, and four image test cases. The workshop keeps those results available for comparison when reproducing the lab. | [Resources and monitoring](../5-workshop/verify/account/) · [Image checks](../5-workshop/verify/images/) |
-| 12 | **Preparing my report.** On November 30, 2026, I pushed the report source to GitHub. The first version included the workshop, three technical articles, and the event pages with photos. | Commit `40be7f5` |
+### Weeks 9–12 · The PhishGuard AI team project
+
+- **Week 9.** The team built a portal for reports of suspected phishing submitted over the web or by email. While reviewing the proposal, I followed an incident ID from the original report to the evidence in S3 and the recorded outcome. It was easier to understand the diagram by following a single report first. [Project proposal](../2-proposal/) · [Architecture and data flow](../5-workshop/overview/)
+- **Week 10.** I looked more closely at how the workflow waits for approval. The system can send a notification to an administrator while the workflow is still waiting for a decision. In H14, the incident expired and the API returned HTTP 409 when a decision arrived late. The November 20 inventory shows a 48-hour approval timeout for the demo stack. [Approval test](../5-workshop/verify/acceptance/) · [November 20 inventory](../5-workshop/verify/account/)
+- **Week 11.** I reviewed the team's November 23–24 verification notes. They record Web ACL results, a playbook sync, and four image cases. For example, a blank image should trigger a request for more information, while an image with a QR code can provide another piece of evidence. [Resources and monitoring](../5-workshop/verify/account/) · [Image and QR checks](../5-workshop/verify/images/)
+- **Week 12.** I pushed the report source to GitHub on November 30. The public link initially returned 404 even though the files were in the repository. I changed the Pages source to GitHub Actions, reran the workflow, and opened the public page to check it. This helped me understand what happens after the files have been pushed. [Deployment run](https://github.com/skintuankhang/phishguard-report/actions/runs/46421737758)

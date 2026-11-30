@@ -3,15 +3,13 @@ title: "6. Self-evaluation"
 weight: 6
 ---
 
-| Criterion | Self-rating | Work and lessons |
+| Criterion | Self-rating | Reflection |
 | --- | --- | --- |
-| Technical knowledge | — | With AEKA, I practiced separating scoring logic from the interface. With PhishGuard, I learned how an incident ID connects evidence to the recorded outcome. [Internship worklog](../1-worklog/) |
-| Independent learning and research | — | I spent most of the early part of my internship reading AWS documentation. The worklog collects topics relevant to the PhishGuard architecture. [Worklog references](../1-worklog/) |
-| Initiative | — | I pushed the source of my internship report to GitHub. |
-| Discipline and compliance | — | — |
-| Communication | — | — |
-| Teamwork | — | I worked on PhishGuard AI with the CloudSecurityFPT team. [Project proposal](../2-proposal/) |
-| Problem-solving | — | When Git reported missing author information, I configured the repository identity, created the first commit, and checked the result of the push. |
-| Workshop contribution | — | — |
-
-<!-- Choose Good, Fair, or Average for each criterion. Add first-hand examples for the blank rows and describe the personal contribution to the team project. -->
+| Technical knowledge | Fairly good | I gained Python experience from building AEKA, a Taekwondo scoreboard. While getting familiar with PhishGuard, I still needed the documentation to understand the AWS setup. |
+| Independent learning and research | Fairly good | Reading the AWS documentation helped me understand what each service does in the project. I would like to spend more time applying what I read. |
+| Initiative | Fairly good | While preparing my submission, I learned how to push the report to GitHub and ran the publishing workflow. |
+| Discipline and compliance | Average | I was inconsistent about keeping my worklog. Next time, I will make a quick note as I finish each task so it is easier to look back. |
+| Communication | Average | I need to practice explaining technical work more concisely, especially the result and the reason for a decision. |
+| Teamwork | Fairly good | I worked on PhishGuard AI with the team. When reviewing the team documentation, I spent more time understanding how the workflow waits for approval and handles a timeout. |
+| Problem-solving | Fairly good | When the report link returned 404, I checked the Pages settings and reran the workflow to verify the published site. |
+| Workshop contribution | Fairly good | I gathered event photos, the app link, and the demo video for my individual submission. |

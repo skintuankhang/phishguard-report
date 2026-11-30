@@ -3,35 +3,31 @@ title: "1. Nhật ký thực tập"
 weight: 1
 ---
 
-Thời gian chương trình FCAJ từ **14/09/2026 đến 14/12/2026**.
+Em tham gia FCAJ từ **14/09/2026 đến 14/12/2026**. Đầu kỳ em chủ yếu đọc tài liệu AWS. Trong báo cáo này em cũng nhìn lại AEKA, ứng dụng bảng điểm Taekwondo em đã làm trước kỳ thực tập, rồi ghi lại quá trình làm PhishGuard AI cùng nhóm.
 
-Đầu kỳ, em chủ yếu đọc tài liệu AWS. Sau đó em nhìn lại cách mình xây dựng AEKA, dự án cá nhân đã làm trước đó, rồi tham gia cùng nhóm phát triển PhishGuard AI. Các nhãn tuần dưới đây dùng để sắp xếp nội dung hồi cứu. Ngày cụ thể được ghi theo minh chứng của dự án và lịch sử Git.
+Em sắp xếp lại nội dung theo tuần từ những việc còn nhớ và tài liệu còn lưu. Những chỗ có ngày cụ thể là các mốc có thể đối chiếu trong báo cáo kiểm thử hoặc lịch sử Git.
 
-### Tuần 1–4 · Tìm hiểu AWS
+### Tuần 1–4 · Đọc tài liệu AWS
 
-| Tuần | Chủ đề và ghi chú | Tài liệu tham khảo |
-| --- | --- | --- |
-| 1 | **Danh tính và quyền truy cập.** Tìm hiểu IAM user, role và policy. Khi một dịch vụ cần đọc hoặc ghi dữ liệu, cần xác định chính xác thao tác và tài nguyên mà role của nó được phép dùng. | [AWS IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) |
-| 2 | **Lưu trữ với Amazon S3.** Tìm hiểu bucket, object và versioning. Version ID cho phép chỉ tới đúng bản bằng chứng đã được xử lý, kể cả khi object có thêm phiên bản mới. | [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) |
-| 3 | **Xử lý theo sự kiện và điều phối workflow.** Đọc cách Step Functions chuyển giữa các bước. Trong PhishGuard, workflow có thể chờ quyết định của quản trị viên sau khi Lambda đã kết thúc lượt gọi. | [AWS Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html) · [Luồng phê duyệt PhishGuard](../5-workshop/overview/) |
-| 4 | **Giám sát và dự toán.** Tìm hiểu cách dùng log để lần lỗi, metric để theo dõi diễn biến và alarm để báo khi vượt ngưỡng. Dự toán bắt đầu từ giả định về số báo cáo và lượng tài nguyên mỗi báo cáo sử dụng. | [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/) |
+Bốn chủ đề dưới đây là phần em tổng hợp lại từ tài liệu AWS liên quan đến PhishGuard.
+
+- **Tuần 1.** Phần đầu là tài khoản và quyền trên AWS. Điều em cần phân biệt là user, role và policy. Khi xem cấu hình triển khai, em có thể lần từ thành phần đang chạy đến role và các quyền mà nó sử dụng. [Tài liệu IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+- **Tuần 2.** Em đọc về cách lưu tệp trên S3, từ bucket và object đến versioning. Điểm em quan tâm là khi một tệp có nhiều phiên bản thì vẫn có thể chỉ đúng phiên bản đã dùng. Về sau em gặp lại phần này khi đọc luồng lưu bằng chứng của PhishGuard. [Tài liệu S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+- **Tuần 3.** Em xem tài liệu Step Functions để hiểu cách chia một luồng xử lý thành nhiều bước và theo dõi bước đang chạy. Phần này giúp em đọc sơ đồ PhishGuard dễ hơn, nhất là khi một hồ sơ đi qua nhiều hàm trước khi có kết quả. [Tài liệu Step Functions](https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html)
+- **Tuần 4.** Em đọc thêm về log, metric và alarm trên CloudWatch. Khi một luồng gặp lỗi, log giúp tìm lại sự việc, còn alarm giúp biết khi nào cần mở log để kiểm tra. Em cũng xem cách dự toán trên AWS Pricing Calculator vì ở mức lab, ngoài số lượt xử lý còn có các khoản phí cố định. [Tài liệu CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/)
 
 ### Tuần 5–8 · Nhìn lại dự án cá nhân AEKA
 
-AEKA là ứng dụng bảng điểm thi đấu viết bằng Python và PyQt6. Bản lưu mã nguồn và log từ tháng 7–8/2026 là căn cứ cho phần này.
+AEKA là phần mềm bảng điểm cho thi đấu Taekwondo. Người điều khiển trận dùng ứng dụng để quản lý đồng hồ, hiệp đấu, điểm và điểm phạt. Điểm số được đưa lên một cửa sổ riêng để khán giả theo dõi. Em tự phát triển toàn bộ ứng dụng, chủ yếu bằng Python và dùng PyQt6 cho giao diện. Sản phẩm đã được bán cho khách hàng từ Bắc vào Nam.
 
-| Tuần | Nội dung đối chiếu | Minh chứng trong AEKA |
-| --- | --- | --- |
-| 5 | **Trạng thái trận.** AEKA lưu thông tin của từng vận động viên và trạng thái trận. Logic đặt lại điểm khi chuyển hiệp nằm cùng phần dữ liệu của trận. | `core/state.py` |
-| 6 | **Xử lý điểm.** Bộ tính điểm nhận lượt nhấn, kiểm tra sự đồng thuận của các đầu vào và áp dụng điểm theo luật. Phần này nằm trong mô-đun riêng để có thể đọc quy tắc tính điểm trực tiếp từ mã nguồn. | `core/engine.py` |
-| 7 | **Điều khiển và hiển thị.** Người vận hành dùng bảng điều khiển để chạy đồng hồ, đổi hiệp và xử lý kết quả. Cửa sổ bảng điểm hiển thị riêng cho người xem và có thể đặt trên màn hình thứ hai. | `ui/control_panel.py` · `ui/scoreboard.py` |
-| 8 | **Phím điều khiển và nhật ký trận.** Cấu hình phím được lưu dưới dạng JSON. Bản lưu cũng có các tệp MatchLog riêng theo ngày, dùng để xem lại thao tác và kết quả của trận. | `ui/keymap_window.py` · `keymap.json` · `logs/MatchLog_*.txt` |
+- **Tuần 5.** Em xem lại phần quản lý trạng thái trận. Chỗ em cần để ý là khi chuyển hiệp, điểm của hiệp vừa xong phải được xử lý đúng trước khi đặt lại điểm cho hiệp mới. Trong AEKA, thông tin vận động viên và dữ liệu của trận được lưu trong phần trạng thái, tách khỏi các nút trên màn hình. (`core/state.py`)
+- **Tuần 6.** Em xem lại phần nhận tín hiệu chấm điểm. Một lượt bấm đi qua bộ tính điểm để kiểm tra các đầu vào có đồng thuận rồi mới quyết định có cộng điểm hay không. Em tách logic này ra một mô-đun riêng để khi cần xem vì sao điểm thay đổi, có thể đọc thẳng phần tính điểm. (`core/engine.py`)
+- **Tuần 7.** Em đối chiếu hai cửa sổ của ứng dụng. Bảng điều khiển có các thao tác như chạy đồng hồ, đổi hiệp và xử lý kết quả. Màn hình bảng điểm tập trung vào thông tin khán giả cần thấy và có thể đặt trên màn hình thứ hai. (`ui/control_panel.py`, `ui/scoreboard.py`)
+- **Tuần 8.** Em xem lại phần cấu hình phím và log trận. Cấu hình phím được lưu thành tệp JSON để có thể chỉnh lại mà không sửa phần tính điểm. Bản lưu có các tệp log theo ngày trong tháng 7 và tháng 8/2026, giúp tra lại thao tác khi cần kiểm tra một trận. (`keymap.json`, `logs/MatchLog_*.txt`)
 
-### Tuần 9–12 · Phát triển PhishGuard AI cùng nhóm
+### Tuần 9–12 · Dự án nhóm PhishGuard AI
 
-| Tuần | Nội dung và kết quả ghi nhận | Tài liệu đối chiếu |
-| --- | --- | --- |
-| 9 | **Phạm vi và kiến trúc.** Nhóm xây dựng luồng nhận báo cáo qua portal hoặc email, lưu phiên bản bằng chứng và chuyển đề xuất cho quản trị viên duyệt ở chế độ mô phỏng. | [Proposal](../2-proposal/) · [Kiến trúc Workshop](../5-workshop/overview/) |
-| 10 | **Kiểm chứng luồng xử lý.** Ngày 18/11, ca H11 đi vào nhánh cần chuyên viên xem. Kiểm kê ngày 20/11 ghi nhận stack `UPDATE_COMPLETE`, chế độ `DRY_RUN` và thời hạn duyệt 48 giờ. | [Nghiệm thu H01–H15](../5-workshop/verify/acceptance/) · [Kiểm kê](../5-workshop/verify/account/) |
-| 11 | **Bổ sung kết quả kiểm thử.** Tài liệu ngày 23–24/11 ghi kết quả Web ACL, một lượt đồng bộ playbook và bốn ca xử lý ảnh. Workshop lưu các kết quả này để người đọc đối chiếu khi dựng lại lab. | [Tài nguyên và giám sát](../5-workshop/verify/account/) · [Kiểm chứng ảnh](../5-workshop/verify/images/) |
-| 12 | **Chuẩn bị báo cáo cá nhân.** Ngày 30/11/2026, em đưa mã nguồn báo cáo lên GitHub. Bản đầu gồm Workshop, ba bài viết kỹ thuật và các trang sự kiện kèm ảnh. | Commit `40be7f5` |
+- **Tuần 9.** Nhóm làm một cổng nhận báo cáo nghi lừa đảo qua web hoặc email. Khi xem lại đề xuất, em theo một mã sự cố từ báo cáo ban đầu đến bản bằng chứng trong S3 và kết quả xử lý. Cách đọc theo từng sự cố giúp em hiểu sơ đồ trước khi xem cấu hình từng dịch vụ. [Đề xuất dự án](../2-proposal/) · [Sơ đồ và luồng xử lý](../5-workshop/overview/)
+- **Tuần 10.** Em xem kỹ phần chờ người duyệt. Đây là phần khó theo dõi nếu chỉ nhìn thông báo: hệ thống có thể đã gửi email cho quản trị viên trong khi workflow vẫn đang chờ quyết định. Trong ca H14, hồ sơ chuyển sang quá hạn và API trả 409 khi có quyết định đến muộn. Bản kiểm kê ngày 20/11 ghi cấu hình chờ 48 giờ của stack demo. [Kiểm thử phê duyệt](../5-workshop/verify/acceptance/) · [Kiểm kê ngày 20/11](../5-workshop/verify/account/)
+- **Tuần 11.** Em đối chiếu kết quả trong bản kiểm chứng ngày 23–24/11 của nhóm. Tài liệu ghi riêng kết quả Web ACL, lần đồng bộ playbook và bốn ca ảnh. Ví dụ, ảnh trống cần trả về yêu cầu bổ sung; ảnh có QR thì có thêm dữ liệu để kiểm tra. [Tài nguyên và giám sát](../5-workshop/verify/account/) · [Kiểm thử ảnh và QR](../5-workshop/verify/images/)
+- **Tuần 12.** Em đưa mã nguồn báo cáo lên GitHub ngày 30/11. Link lúc đầu trả 404 dù repo đã có đủ file. Em đổi phần Source trong GitHub Pages sang GitHub Actions, chạy lại workflow rồi mở trang bằng link công khai để kiểm tra. Việc này giúp em hiểu thêm bước xuất bản sau khi đã push nội dung. [Lượt chạy triển khai](https://github.com/skintuankhang/phishguard-report/actions/runs/46421737758)
